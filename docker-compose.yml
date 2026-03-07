@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8081
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VUE_APP_API_URL: http://localhost:8081
+    ports:
+      - "80:80"
+    environment:
+      - VUE_APP_API_URL=http://localhost:8081
+    depends_on:
+      - backend

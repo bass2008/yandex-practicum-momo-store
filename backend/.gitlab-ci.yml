@@ -1,0 +1,52 @@
+include:
+  - template: Security/SAST.gitlab-ci.yml
+
+cache:
+  paths:
+    - ${CI_PROJECT_DIR}/backend/.go/pkg/mod
+
+variables:
+  VERSION: 1.0.${CI_PIPELINE_ID}
+  GOPATH: ${CI_PROJECT_DIR}/backend/.go
+  SAST_EXCLUDED_ANALYZERS: "spotbugs,nodejs-scan"
+
+stages:
+  - test
+  - build
+  - release
+
+sast:
+  stage: test
+
+test:
+  stage: test
+  image: golang:1.23-alpine
+  script:
+    - cd backend
+    - go test ./...
+
+build:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.9.0-debug
+    entrypoint: [""]
+  script:
+    - /kaniko/executor \
+      --context "${CI_PROJECT_DIR}/backend" \
+      --dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile" \
+      --destination "${CI_REGISTRY_IMAGE}/momo-backend:$CI_COMMIT_SHA" \
+      --cache=true
+
+release:
+  variables:
+    GIT_STRATEGY: none
+  image:
+    name: gcr.io/go-containerregistry/crane:debug
+    entrypoint: [""]
+  cache: []
+  stage: release
+  before_script:
+    - crane auth login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - crane tag $CI_REGISTRY_IMAGE/momo-backend:$CI_COMMIT_SHA $VERSION
+    - crane tag $CI_REGISTRY_IMAGE/momo-backend:$CI_COMMIT_SHA latest
