@@ -1,3 +1,7 @@
+workflow:
+  rules:
+    - if: '$CI_COMMIT_REF_NAME =~ /^(main|release|dev)$/'
+
 stages:
   - module-pipelines
 
@@ -8,8 +12,9 @@ frontend:
       - "/frontend/.gitlab-ci.yml"
     strategy: depend
   rules:
-    - changes:
-      - frontend/**/*
+    - if: '$CI_COMMIT_REF_NAME =~ /^(main|release|dev)$/'
+      changes:
+        - frontend/**/*
 
 backend:
   stage: module-pipelines
@@ -18,5 +23,6 @@ backend:
       - "/backend/.gitlab-ci.yml"
     strategy: depend
   rules:
-    - changes:
-      - backend/**/*
+    - if: '$CI_COMMIT_REF_NAME =~ /^(main|release|dev)$/'
+      changes:
+        - backend/**/*
