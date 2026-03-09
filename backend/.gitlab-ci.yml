@@ -31,11 +31,7 @@ build:
     name: gcr.io/kaniko-project/executor:v1.9.0-debug
     entrypoint: [""]
   script:
-    - /kaniko/executor \
-      --context "${CI_PROJECT_DIR}/backend" \
-      --dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile" \
-      --destination "${CI_REGISTRY_IMAGE}/momo-backend:$CI_COMMIT_SHA" \
-      --cache=true
+    - /kaniko/executor --context "${CI_PROJECT_DIR}/backend" --dockerfile "${CI_PROJECT_DIR}/backend/Dockerfile" --destination "${CI_REGISTRY_IMAGE}/momo-backend:$CI_COMMIT_SHA" --cache=true
 
 release:
   variables:
