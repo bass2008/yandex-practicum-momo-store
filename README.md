@@ -62,8 +62,10 @@ docker build -t gitlab.praktikum-services.ru:5050/std-043-16/momo-store/momo-fro
 minikube image load gitlab.praktikum-services.ru:5050/std-043-16/momo-store/momo-backend:latest
 minikube image load gitlab.praktikum-services.ru:5050/std-043-16/momo-store/momo-frontend:latest
 
-# Применить манифесты
-kubectl apply -f ../infrastructure-store/k8s/
+# Задеплоить через Helm
+helm upgrade --install momo-store ../infrastructure-store/helm/momo-store/ \
+  --namespace momo-store \
+  --create-namespace
 ```
 
 Приложение доступно на `http://$(minikube ip)/momo-store/`.
