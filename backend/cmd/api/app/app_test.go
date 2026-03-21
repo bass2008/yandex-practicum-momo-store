@@ -64,5 +64,6 @@ func TestFakeAppIntegrational(t *testing.T) {
 		app.HealthcheckController(w, r)
 
 		assert.Equal(t, http.StatusOK, w.Code)
+		assert.Empty(t, w.Body.String())
 	})
 }
