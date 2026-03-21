@@ -23,6 +23,7 @@ test:
   stage: test
   image: node:16-alpine
   script:
+    - cd frontend
     - npm ci
     - npm run test:unit || echo "No tests defined"
 
