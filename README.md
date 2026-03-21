@@ -2,6 +2,25 @@
 
 Интернет-магазин пельменей. Бэкенд — Go, фронтенд — Vue.js + Nginx.
 
+Инфраструктурный репозиторий: [infrastructure-store](https://gitlab.praktikum-services.ru/std-043-16/infrastructure-store).
+
+## Устройство репозитория
+
+```
+momo-store/
+├── backend/           ← Go-приложение (API)
+│   ├── cmd/           ← точка входа
+│   ├── internal/      ← бизнес-логика
+│   ├── Dockerfile
+│   └── .gitlab-ci.yml ← дочерний пайплайн бэкенда
+├── frontend/          ← Vue.js-приложение (SPA)
+│   ├── src/
+│   ├── Dockerfile
+│   └── .gitlab-ci.yml ← дочерний пайплайн фронтенда
+├── docker-compose.yml ← локальный запуск
+└── .gitlab-ci.yml     ← корневой пайплайн (оркестрация)
+```
+
 ## Локальный запуск
 
 ```bash
