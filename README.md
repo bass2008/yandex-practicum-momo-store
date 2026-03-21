@@ -17,27 +17,40 @@ docker-compose up --build
 
 Стадии каждого пайплайна:
 
-| Стадия | Действие |
-|--------|----------|
-| `test` | SAST + юнит-тесты |
-| `build` | Сборка Docker-образа через Kaniko |
+| Стадия    | Действие                              |
+|-----------|---------------------------------------|
+| `test`    | SAST + юнит-тесты                     |
+| `build`   | Сборка Docker-образа через Kaniko     |
 | `release` | Тегирование образа версией и `latest` |
 
 Образы публикуются в GitLab Container Registry:
 - `gitlab.praktikum-services.ru:5050/std-043-16/momo-store/momo-backend`
 - `gitlab.praktikum-services.ru:5050/std-043-16/momo-store/momo-frontend`
 
+## Git Flow
+
+| Ветка                      | Назначение        | test | build | publish image |
+|----------------------------|-------------------|------|-------|---------------|
+| `feature/*`, `fix/*` и др. | разработка        | ✅   | ✅    | ❌            |
+| `dev`                      | интеграция        | ✅   | ✅    | ✅            |
+| `main`                     | стабильный код    | ✅   | ✅    | ✅            |
+| `release`                  | production-релиз  | ✅   | ✅    | ✅            |
+
+**Процесс:**
+1. Разработка ведётся в `feature/*` ветках
+2. После проверки мёржится в `dev`
+3. После тестирования мёржится в `main`
+4. Для деплоя в production — мёрж в `release` (триггерит деплой в k8s через infrastructure-store)
+
 ## Версионирование
+
+Docker-образы тегируются по схеме:
 
 ```
 {BRANCH_NAME}-{BASE_VERSION}.{PIPELINE_ID}
 ```
 
-`BASE_VERSION` задаётся вручную в переменной в `.gitlab-ci.yml` компонента.
-
-## Релизный цикл
-
-`dev` → MR → `release` → MR → `main` (тег `latest`)
+`BASE_VERSION` задаётся вручную в переменной `BASE_VERSION` в `.gitlab-ci.yml` компонента (backend/frontend). Дополнительно образ всегда тегируется как `latest`.
 
 ## Деплой в Kubernetes
 
