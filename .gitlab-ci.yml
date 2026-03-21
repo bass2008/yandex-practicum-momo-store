@@ -4,6 +4,7 @@ workflow:
 
 stages:
   - module-pipelines
+  - deploy
 
 frontend:
   stage: module-pipelines
@@ -26,3 +27,18 @@ backend:
     - if: '$CI_COMMIT_REF_NAME =~ /^(main|release|dev)$/'
       changes:
         - backend/**/*
+
+deploy-infra:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - >
+      curl -X POST
+      --fail
+      -F token=$INFRA_TRIGGER_TOKEN
+      -F ref=release
+      https://gitlab.praktikum-services.ru/api/v4/projects/$INFRA_PROJECT_ID/trigger/pipeline
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "release"'
