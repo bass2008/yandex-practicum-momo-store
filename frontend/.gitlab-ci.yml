@@ -3,12 +3,12 @@ include:
 
 cache:
   paths:
-    - ${CI_PROJECT_DIR}/frontend/.npm
+    - .npm
 
 variables:
   BASE_VERSION: 1.0.1
   VERSION: ${CI_COMMIT_REF_NAME}-${BASE_VERSION}.${CI_PIPELINE_ID}
-  npm_config_cache: "${CI_PROJECT_DIR}/frontend/.npm"
+  npm_config_cache: "${CI_PROJECT_DIR}/.npm"
   SAST_EXCLUDED_ANALYZERS: "spotbugs,gosec"
 
 stages:
@@ -23,7 +23,6 @@ test:
   stage: test
   image: node:16-alpine
   script:
-    - cd frontend
     - npm ci
     - npm run test:unit || echo "No tests defined"
 

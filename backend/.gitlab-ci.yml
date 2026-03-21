@@ -3,12 +3,12 @@ include:
 
 cache:
   paths:
-    - ${CI_PROJECT_DIR}/backend/.go/pkg/mod
+    - .go/pkg/mod
 
 variables:
   BASE_VERSION: 1.0.1
   VERSION: ${CI_COMMIT_REF_NAME}-${BASE_VERSION}.${CI_PIPELINE_ID}
-  GOPATH: ${CI_PROJECT_DIR}/backend/.go
+  GOPATH: ${CI_PROJECT_DIR}/.go
   SAST_EXCLUDED_ANALYZERS: "spotbugs,nodejs-scan"
 
 stages:
@@ -23,7 +23,6 @@ test:
   stage: test
   image: golang:1.23-alpine
   script:
-    - cd backend
     - go test ./...
 
 build:
