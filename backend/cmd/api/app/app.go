@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
 	"gitlab.praktikum-services.ru/Stasyan/momo-store/internal/store/dumplings"
@@ -56,6 +57,8 @@ func NewInstance(store dumplings.Store) (*Instance, error) {
 	)
 
 	// register metrics
+	metricsRegistry.MustRegister(collectors.NewGoCollector())
+	metricsRegistry.MustRegister(collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}))
 	metricsRegistry.MustRegister(responseTimingsHistogram)
 	metricsRegistry.MustRegister(ordersCounter)
 	metricsRegistry.MustRegister(requestCounter)
