@@ -23,6 +23,7 @@ test:
   stage: test
   image: golang:1.23-alpine
   script:
+    - cd backend
     - go test ./...
 
 build:
